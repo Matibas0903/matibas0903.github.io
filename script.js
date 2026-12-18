@@ -1,10 +1,20 @@
 window.onload = function () {
   verMas();
   emailCopy();
-  document.getElementById("cvBtn").addEventListener("click", (e) => {
-  e.preventDefault();
-  new bootstrap.Modal(document.getElementById("cvModal")).show();
-});
+
+  const cvBtn = document.getElementById("cvBtn");
+  if (cvBtn) {
+    cvBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      // cv.js define window.openCV (genera el CV desde el portfolio);
+      // si aún no cargó, se abre el modal como fallback.
+      if (typeof window.openCV === "function") {
+        window.openCV();
+      } else {
+        new bootstrap.Modal(document.getElementById("cvModal")).show();
+      }
+    });
+  }
 };
 
 // ── Modal de proyectos ──────────────────────────────────────────────
@@ -71,8 +81,10 @@ function emailCopy() {
   const emailBtn = document.querySelector(".email-copy");
   if (!emailBtn) return;
 
+  const email = emailBtn.dataset.email || "basterramatias2020@gmail.com";
+
   emailBtn.addEventListener("click", () => {
-    navigator.clipboard.writeText("basterramatias2020@gmail.com");
+    navigator.clipboard.writeText(email);
     emailBtn.classList.add("show");
     setTimeout(() => emailBtn.classList.remove("show"), 3000);
   });

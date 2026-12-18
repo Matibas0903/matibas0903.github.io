@@ -19,6 +19,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="script.js" defer></script>
+  <script src="cv.js" defer></script>
 
   <title>Matias Basterra</title>
 </head>
@@ -37,8 +38,8 @@
       </ul>
 
       <div class="d-flex align-items-center iconos-navbar">
-        <!-- CV -->
-        <a href="assets/CV_MatiasBasterra.pdf" target="_blank" class="cv-link">
+        <!-- CV (generado desde el portfolio) -->
+        <a href="#" id="cvBtn" class="cv-link">
           <i class="bi bi-file-earmark-arrow-down"></i>
           <span class="ps-1">CV</span>
         </a>
@@ -52,7 +53,7 @@
           <a href="https://www.linkedin.com/in/matiasbasterra" target="_blank" title="LinkedIn">
             <i class="bi bi-linkedin"></i>
           </a>
-          <a class="email-copy" title="Copiar email">
+          <a class="email-copy" title="Copiar email" data-email="basterramatias2020@gmail.com">
             <i class="bi bi-envelope-fill"></i>
             <span class="copiado">Email copiado</span>
           </a>
@@ -135,14 +136,13 @@
                 <span>JavaScript</span>
                 <span>MySQL</span>
                 <span>Bootstrap</span>
-                <span>Railway</span>
 
               </div>
             </div>
             <div class="card-footer-custom">
               <a href="#" class="btn-ver-mas w-100" data-bs-toggle="modal" data-bs-target="#projectModal"
                 data-title="Menu Web"
-                data-description="Desarrollo de un menú web para restaurantes que permite gestionar productos, categorías, promociones y precios mediante un sistema de login seguro. La plataforma facilita la actualización del contenido en tiempo real y optimiza la experiencia de los clientes."
+                data-description="Desarrollo de un menú web para restaurantes que permite gestionar productos, categorías, promociones y precios mediante un sistema de login seguro. La plataforma facilita la actualización del contenido"
                 data-images='["Menu_Web/Home.png","Menu_Web/Login.png","Menu_Web/Panel.png","Menu_Web/Editar.png"]'
                 data-visit="https://digitalmenu.free.nf/?i=1" data-repo="https://github.com/Matibas0903/MenuWeb">
                 Ver más
@@ -151,7 +151,8 @@
           </div>
         </div>
 
-        <!-- Card: Pac-Man -->
+        <!-- Card: Pac-Man (comentada) -->
+        <!--
         <div class="col-md-4">
           <div class="card-proyecto h-100">
             <img src="gamePac-man/InGame.png" class="card-img-top" alt="Pac-Man">
@@ -176,6 +177,62 @@
             </div>
           </div>
         </div>
+        -->
+
+        <!-- Card: GastroApp -->
+        <div class="col-md-4">
+          <div class="card-proyecto h-100">
+            <img src="GastroApp/GastroApp_Logo.png" class="card-img-top" alt="GastroApp">
+            <div class="card-body">
+              <h5 class="card-title">GastroApp</h5>
+              <p class="card-text">Gestión gastronómica y experiencia de cliente para restaurantes.</p>
+              <div class="tags tecnologia mt-2">
+                <span>Laravel</span>
+                <span>React</span>
+                <span>MySQL</span>
+                <span>AWS</span>
+                <span>OpenCode</span>
+                <span>Docker</span>
+              </div>
+            </div>
+            <div class="card-footer-custom">
+              <a href="#" class="btn-ver-mas w-100" data-bs-toggle="modal" data-bs-target="#projectModal"
+                data-title="GastroApp"
+                data-description="Proyecto académico/comercial para la gestión de gastronómicos y experiencia de cliente: carta digital con QR, pedidos en mesa, cocina, reservas, salón y estadísticas comerciales."
+                data-images='["GastroApp/login.png","GastroApp/Carta.png","GastroApp/Pedido.png","GastroApp/Reserva_1.png","GastroApp/Reserva_2.png","GastroApp/Ingreso_cliente.png","GastroApp/Cocina.png","GastroApp/Mesas.png","GastroApp/Crear_Mesa.png","GastroApp/Stats_1.png","GastroApp/Stats_2.png","GastroApp/Stats_3.png","GastroApp/Carta_config.png","GastroApp/Config_1.png","GastroApp/Config_2.png","GastroApp/QR.png","GastroApp/MP.png","GastroApp/Aumento_1.png","GastroApp/Automento_2.png"]'
+                data-visit="https://resto-app.upe-proyectos.online/">
+                Ver más
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Iguana Barber (comentada) -->
+        <!--
+        <div class="col-md-4">
+          <div class="card-proyecto h-100">
+            <img src="Plantilla para Profesional/Plantilla Profesional.png" class="card-img-top" alt="Iguana Barber">
+            <div class="card-body">
+              <h5 class="card-title">Iguana Barber</h5>
+              <p class="card-text">Proyecto freelance de turnos para una barbería local.</p>
+              <div class="tags tecnologia mt-2">
+                <span>Laravel</span>
+                <span>MySQL</span>
+                <span>OpenCode</span>
+              </div>
+            </div>
+            <div class="card-footer-custom">
+              <a href="#" class="btn-ver-mas w-100" data-bs-toggle="modal" data-bs-target="#projectModal"
+                data-title="Iguana Barber"
+                data-description="Proyecto freelance para barbería local: sistema de turnos online."
+                data-images='["Plantilla para Profesional/Plantilla Profesional.png"]'
+                data-visit="https://turnosbarber.site.je/">
+                Ver más
+              </a>
+            </div>
+          </div>
+        </div>
+        -->
 
 
         <!-- Card: Profesional 
@@ -229,11 +286,21 @@
   </section>
 -->
 
+      </div>
+    </div>
+  </section>
+
         <!-- Tecnologías -->
         <section id="tecnologias" class="py-5">
           <div class="container">
             <h2 class="section-title text-center mb-5">Tecnologías</h2>
             <div class="tech-grid">
+
+              <div class="tecnologia-item">
+                <img
+                  src=" https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" />
+                <p>Laravel</p>
+              </div>
 
               <div class="tecnologia-item">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" />
@@ -273,6 +340,7 @@
                   src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg" />
                 <p>SQL Server</p>
               </div>
+                
               <div class="tecnologia-item">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" />
                 <p>Git</p>
@@ -280,6 +348,10 @@
               <div class="tecnologia-item">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" />
                 <p>GitHub</p>
+              </div>
+               <div class="tecnologia-item">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" />
+                <p>Docker</p>
               </div>
               <div class="tecnologia-item">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/notion/notion-original.svg" />
@@ -296,7 +368,7 @@
             <div class="col-md-8 mx-auto">
               <h2 class="section-title mb-4">Sobre mí</h2>
               <p>
-                Soy estudiante de la <span class="resaltado">Tecnicatura en Desarrollo de Software</span>, de Buenos
+                Soy estudiante de la <span class="resaltado">Tecnicatura en Desarrollo de Software</span> en la Universidad Provincial de Ezeiza (UPE), de Buenos
                 Aires,
                 Argentina.
                 Actualmente en búsqueda de empleo en el sector IT como <span class="resaltado">Trainee / Junior</span>.
@@ -326,7 +398,7 @@
                   class="bi bi-github"></i></a>
               <a href="https://www.linkedin.com/in/matiasbasterra" target="_blank" class="footer-icon"><i
                   class="bi bi-linkedin"></i></a>
-              <a class="email-copy" title="Copiar email">
+              <a class="email-copy" title="Copiar email" data-email="basterramatias2020@gmail.com">
                 <i class="bi bi-envelope-fill"></i>
                 <span class="copiado">Email copiado</span>
               </a>
@@ -377,16 +449,27 @@
           </div>
         </div>
 
-        <!-- modal cv no disponible-->
+        <!-- CV generado desde el portfolio -->
         <div class="modal fade" id="cvModal" tabindex="-1">
-          <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content modal-custom text-center p-4">
-              <div class="mb-3" style="font-size: 2.5rem;">🚧</div>
-              <h5 class="modal-title mb-2" style="font-family:'Sora',sans-serif; color:#fff;">CV no disponible aún</h5>
-              <p style="color: var(--text-muted); font-size: 0.9rem;">
-                Estoy trabajando en ello. Mientras tanto podés contactarme por LinkedIn o por email.
-              </p>
-              <button type="button" class="btn-hero-primary mt-3 mx-auto" data-bs-dismiss="modal">Entendido</button>
+          <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content modal-custom">
+
+              <div class="modal-header modal-header-custom">
+                <h5 class="modal-title">CV · Matias Basterra</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+              </div>
+
+              <div class="modal-body">
+                <div id="cvPreview"></div>
+              </div>
+
+              <div class="modal-footer modal-footer-custom">
+                <button type="button" class="btn-modal btn-modal-outline" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" id="cvPrintBtn" class="btn-modal btn-modal-primary">
+                  <i class="bi bi-file-earmark-pdf"></i> Descargar / Imprimir PDF
+                </button>
+              </div>
+
             </div>
           </div>
         </div>
