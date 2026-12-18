@@ -368,42 +368,84 @@ function cvMarkup(d, photo) {
     </div>`;
 }
 
-// ── Documento completo (para impresión) ─────────────────────────────
-function cvDocument(d, photo) {
-  return `<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8" />
-  <title>CV ${cvEsc(d.name)}</title>
-  <style>
-    @page { size: A4; margin: 14mm; }
-    body { margin: 0; background: #fff; }
-    ${CV_CSS}
-  </style>
-</head>
-<body>${cvMarkup(d, photo)}</body>
-</html>`;
+// ── Impresión en la propia página (fallback + botón "Imprimir") ─────
+// Sin iframe y sin setTimeout: se rellena el área y se llama a print()
+// en el mismo tick del click (los móviles exigen gesto de usuario activo).
+function cvPrint() {
+  const area = document.getElementById("cvPrintArea");
+  if (!area) return;
+
+  // La foto se usa por ruta relativa: en esta página ya está cargada
+  // (la usa el hero), así que sale en el PDF sin volver a descargarla.
+  area.innerHTML = cvMarkup(cvCollect(), CV_PHOTO_SRC);
+
+  let done = false;
+  const cleanup = () => {
+    if (done) return;
+    done = true;
+    area.innerHTML = "";
+    window.removeEventListener("afterprint", cleanup);
+  };
+
+  window.addEventListener("afterprint", cleanup);
+  window.print();
+  setTimeout(cleanup, 3000); // respaldo si el navegador no dispara afterprint
 }
 
-// ── Impresión por iframe (evita bloqueadores de pop-up) ─────────────
-function cvPrint(d, photo) {
-  const iframe = document.createElement("iframe");
-  iframe.setAttribute("aria-hidden", "true");
-  iframe.style.cssText =
-    "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;";
-  document.body.appendChild(iframe);
+// ── Descarga directa en .pdf (html2pdf.js) ──────────────────────────
+// Genera el archivo y dispara la descarga nativa del navegador
+// ("Guardar PDF" en Android/Brave/Samsung Internet).
+async function cvDownloadPDF() {
+  const btn = document.getElementById("cvDownloadBtn");
+  const label = btn ? btn.querySelector(".btn-label") : null;
+  const originalLabel = label ? label.textContent : "";
 
-  const doc = iframe.contentWindow.document;
-  doc.open();
-  doc.write(cvDocument(d, photo));
-  doc.close();
+  if (btn) btn.disabled = true;
+  if (label) label.textContent = "Generando…";
 
-  const run = () => {
-    iframe.contentWindow.focus();
-    iframe.contentWindow.print();
-    setTimeout(() => iframe.remove(), 2000);
-  };
-  setTimeout(run, 350);
+  let box = null;
+
+  try {
+    if (typeof window.html2pdf !== "function") {
+      throw new Error("html2pdf.js no está disponible (¿sin conexión?)");
+    }
+
+    const data = cvCollect();
+    const photo = await cvPhoto();
+
+    // Contenedor off-screen: html2canvas necesita layout real
+    // (no sirve display:none), pero no debe verse en pantalla.
+    box = document.createElement("div");
+    box.id = "cvExport";
+    box.setAttribute("aria-hidden", "true");
+    box.innerHTML = cvMarkup(data, photo);
+    document.body.appendChild(box);
+
+    await html2pdf()
+      .set({
+        margin: 10,
+        filename: "CV_MatiasBasterra.pdf",
+        image: { type: "jpeg", quality: 0.96 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+          logging: false,
+        },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        pagebreak: { mode: ["css", "legacy"] },
+      })
+      .from(box.querySelector(".cv-doc"))
+      .save();
+  } catch (err) {
+    // Fallback: impresión nativa en la propia página.
+    console.warn("No se pudo descargar el PDF, se usa impresión:", err);
+    cvPrint();
+  } finally {
+    if (box) box.remove();
+    if (btn) btn.disabled = false;
+    if (label && originalLabel) label.textContent = originalLabel;
+  }
 }
 
 // ── API pública (la usa script.js) ──────────────────────────────────
@@ -411,19 +453,36 @@ window.openCV = async function () {
   const preview = document.getElementById("cvPreview");
   if (!preview) return;
 
+  // Estilos del CV en <head>: impresión y export no dependen de que el
+  // preview se haya renderizado.
+  if (!document.getElementById("cvStyles")) {
+    const style = document.createElement("style");
+    style.id = "cvStyles";
+    style.textContent = CV_CSS;
+    document.head.appendChild(style);
+  }
+
   const data = cvCollect();
   const photo = await cvPhoto();
 
-  preview.innerHTML = `<style>${CV_CSS}</style>${cvMarkup(data, photo)}`;
+  preview.innerHTML = cvMarkup(data, photo);
 
   const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById("cvModal"));
   modal.show();
 
+  const downloadBtn = document.getElementById("cvDownloadBtn");
+  if (downloadBtn && !downloadBtn.dataset.bound) {
+    downloadBtn.dataset.bound = "1";
+    downloadBtn.addEventListener("click", () => {
+      cvDownloadPDF();
+    });
+  }
+
   const printBtn = document.getElementById("cvPrintBtn");
   if (printBtn && !printBtn.dataset.bound) {
     printBtn.dataset.bound = "1";
-    printBtn.addEventListener("click", async () => {
-      cvPrint(cvCollect(), await cvPhoto());
+    printBtn.addEventListener("click", () => {
+      cvPrint();
     });
   }
 };

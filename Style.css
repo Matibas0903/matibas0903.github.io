@@ -466,6 +466,53 @@ footer {
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
 }
 
+/* Export del CV (html2pdf): off-screen pero con layout real */
+#cvExport {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  z-index: -1;
+}
+#cvExport .cv-doc {
+  width: 794px; /* A4 a 96 dpi */
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* Contenedor de impresión: oculto en pantalla, único visible al imprimir */
+#printArea,
+#cvPrintArea {
+  display: none;
+}
+@media print {
+  body > *:not(#cvPrintArea) {
+    display: none !important;
+  }
+  #cvPrintArea {
+    display: block !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+  }
+  #cvPrintArea .cv-doc {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* Estado de carga del botón de descarga */
+#cvDownloadBtn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  pointer-events: none;
+}
+
 /* Botones del modal */
 .btn-modal {
   padding: 8px 18px;

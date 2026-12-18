@@ -63,10 +63,13 @@ El botón **CV** del navbar (`#cvBtn`) ya no abre un PDF fijo: arma el CV en el 
 
 | Elemento | Detalle |
 |---|---|
-| Archivo | `cv.js` (cargado con `defer` en `index.html`) |
+| Archivo | `cv.js` (cargado con `defer` en `index.html`) + `html2pdf.js` 0.10.2 (CDN) |
 | Punto de entrada | `window.openCV()` — la invoca `script.js` al hacer click en `#cvBtn` |
-| Modal | `#cvModal` → `#cvPreview` (preview) + botón `#cvPrintBtn` |
-| Impresión | `cvPrint()` crea un iframe oculto, escribe el documento A4 y llama a `print()` (evita bloqueadores de pop-up) |
+| Modal | `#cvModal` → `#cvPreview` (preview) + botones `#cvDownloadBtn` (primario) y `#cvPrintBtn` |
+| **Descarga** | `cvDownloadPDF()` → crea el contenedor off-screen `#cvExport`, renderiza con `html2pdf()` (A4, `margin:10`, `scale:2`, `pagebreak: css+legacy`) y dispara la descarga nativa como `CV_MatiasBasterra.pdf`. Botón pasa a "Generando…" y `disabled` mientras trabaja; `finally` limpia `#cvExport` y restaura el botón |
+| **Impresión** | `cvPrint()` rellena `#cvPrintArea` **síncronamente en el mismo tick del click** (los móviles exigen gesto activo) y llama a `window.print()`; el CSS `@media print` oculta todo `body > *` menos `#cvPrintArea`. Limpieza por `afterprint` + respaldo a los 3 s |
+| Fallback | Si `html2pdf` no cargó (sin CDN) o lanza error → `cvDownloadPDF()` cae automáticamente a `cvPrint()` |
+| Contenedores | `#cvExport` (off-screen, `left:-10000px`, ancho 794px = A4 a 96 dpi) y `#cvPrintArea` (`display:none` en pantalla, único visible al imprimir) |
 | Foto de perfil | `cvPhoto()` lee `assets/img/fotoPerfil.jpg` y la convierte a data URL vía canvas (así imprime sin depender de rutas); si el canvas queda bloqueado (protocolo `file://`), usa la ruta relativa como respaldo |
 | Hoja de estilos | `CV_CSS`, scope `.cv-doc`, incrustada en el preview y en el `<head>` del documento a imprimir |
 

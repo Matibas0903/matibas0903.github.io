@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="Style.css">
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- html2pdf.js: genera y descarga el CV como .pdf -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js" defer></script>
   <script src="script.js" defer></script>
   <script src="cv.js" defer></script>
 
@@ -465,14 +467,20 @@
 
               <div class="modal-footer modal-footer-custom">
                 <button type="button" class="btn-modal btn-modal-outline" data-bs-dismiss="modal">Cerrar</button>
-                <button type="button" id="cvPrintBtn" class="btn-modal btn-modal-primary">
-                  <i class="bi bi-file-earmark-pdf"></i> Descargar / Imprimir PDF
+                <button type="button" id="cvPrintBtn" class="btn-modal btn-modal-outline">
+                  <i class="bi bi-printer"></i> Imprimir
+                </button>
+                <button type="button" id="cvDownloadBtn" class="btn-modal btn-modal-primary">
+                  <i class="bi bi-file-earmark-pdf"></i> <span class="btn-label">Descargar PDF</span>
                 </button>
               </div>
 
             </div>
           </div>
         </div>
+
+    <!-- Contenedor de impresión del CV (sólo visible en @media print) -->
+    <div id="cvPrintArea" aria-hidden="true"></div>
 </body>
 
 </html>
